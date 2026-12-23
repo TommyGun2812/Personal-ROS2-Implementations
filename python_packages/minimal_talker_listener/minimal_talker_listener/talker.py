@@ -7,7 +7,7 @@ QOS = 10
 
 class MinimalPublisher(Node): 
     def __init__(self):
-        super().__init__('talker node')
+        super().__init__('talker_node')
         '''defining publisher and timer'''
         self.publisher = self.create_publisher(String, 'chatter', QOS)
         self.timer = self.create_timer(TIMER_PERIOD, self.timer_cb)
