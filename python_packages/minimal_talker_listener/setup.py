@@ -24,7 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'talker = minimal_talker_listener.talker:main'
+            'talker = minimal_talker_listener.talker:main', 
+            'listener = minimal_talker_listener.listener:main'
         ],
     },
 )
