@@ -24,7 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'dc_motor = motor_sim.dc_motor:main'
+            'dc_motor = motor_sim.dc_motor:main', 
+            'set_point = motor_sim.set_point:main'
         ],
     },
 )
