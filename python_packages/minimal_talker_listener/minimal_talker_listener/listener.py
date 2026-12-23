@@ -2,15 +2,14 @@ import rclpy
 from rclpy.node import Node 
 from std_msgs.msg import String
 
-TIMER_PERIOD = 0.5 #seconds
 QOS = 10
 
 class MinimalListener(Node):
     def __init__(self): 
-        super().__init__('listener node')
+        super().__init__('listener_node')
         '''defining subscriber'''
         self.subscriber = self.create_subscription(
-            String, 'chatter', self.listener_cb)
+            String, 'chatter', self.listener_cb, QOS)
 
     def listener_cb(self, msg): 
         self.get_logger().info(f"I heard: {msg.data}")
