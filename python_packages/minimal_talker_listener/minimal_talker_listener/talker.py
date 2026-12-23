@@ -8,18 +8,23 @@ QOS = 10
 class MinimalPublisher(Node): 
     def __init__(self):
         super().__init__('talker node')
+        '''defining publisher and timer'''
         self.publisher = self.create_publisher(String, 'chatter', QOS)
         self.timer = self.create_timer(TIMER_PERIOD, self.timer_cb)
+        '''just a little counter'''
         self.i = 0
 
     def timer_cb(self):
+        '''defining ROS message type and content'''
         msg = String()
         msg.data = f"Hello World: {self.i}"
+        '''publishing message'''
         self.publisher.publish(msg)
-        self.get_logger().info(f"Publishing: {msg.data}")
-        self.i += 1
+        self.get_logger().info(f"Publishing: {msg.data}") #ROS native shell printing
+        self.i += 1 #updating counter
 
 def main(args=None): 
+    '''main function to execute'''
     rclpy.init(args=args)
     minimal_publisher = MinimalPublisher()
 
