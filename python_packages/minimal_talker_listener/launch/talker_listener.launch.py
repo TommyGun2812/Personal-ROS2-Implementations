@@ -3,12 +3,12 @@ from launch_ros.actions import Node
 
 def generate_launch_description(): 
     talker_node = Node(package='minimal_talker_listener', 
-                       exec_name='talker', 
+                       executable='talker', 
                        output='screen'
                        )
 
     listener_node = Node(package='minimal_talker_listener', 
-                         exec_name='listener', 
+                         executable='listener', 
                          output='screen'
                          )
 
