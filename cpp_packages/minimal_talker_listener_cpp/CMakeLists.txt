@@ -13,7 +13,7 @@ find_package(std_msgs REQUIRED)
 add_executable(talker src/talker.cpp)
 ament_target_dependencies(talker rclcpp std_msgs)
 
-add add_executable(listener src/listener.cpp)
+add_executable(listener src/listener.cpp)
 ament_target_dependencies(listener rclcpp std_msgs)
 
 install(TARGETS 
