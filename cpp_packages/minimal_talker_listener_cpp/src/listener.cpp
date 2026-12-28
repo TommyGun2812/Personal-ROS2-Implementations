@@ -9,18 +9,22 @@ class MinimalSubscriber : public rclcpp::Node
     private: 
         rclcpp::Subscription<std_msgs::msg::String>::SharedPtr subscription_;
 
-        void listener_cb(const std_msgs::msg::String &msg) const
-        {
-            RCLCPP_INFO(this->get_logger(), "I heard: '%s'", msg.data.c_str());
-        }
-    
+        void listener_cb(const std_msgs::msg::String &msg) const;
     public:
-        MinimalSubscriber() : Node("minimal_subscriber")
-        {
-            subscription_ = this->create_subscription<std_msgs::msg::String>
-            ("chatter", 10, std::bind(&MinimalSubscriber::listener_cb, this, _1));
-        }
+        MinimalSubscriber();
+
 };
+
+MinimalSubscriber::MinimalSubscriber() : Node("minimal_subscriber")
+{
+    subscription_ = this->create_subscription<std_msgs::msg::String>
+    ("chatter", 10, std::bind(&MinimalSubscriber::listener_cb, this, _1));
+}
+
+void MinimalSubscriber::listener_cb(const std_msgs::msg::String &msg) const
+{
+    RCLCPP_INFO(this->get_logger(), "I heard: '%s'", msg.data.c_str());
+}
 
 int main(int argc, char * argv[])
 {
