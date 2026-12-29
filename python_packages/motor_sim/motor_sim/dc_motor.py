@@ -27,7 +27,7 @@ class DCMotor(Node):
     def timer_cb(self): 
         #DC Motor Simulation
         #DC Motor Equation 𝑦[𝑘+1] = 𝑦[𝑘] + ((−1/𝜏) 𝑦[𝑘] + (𝐾/𝜏) 𝑢[𝑘])
-        self.output_y += (-1.0/self.param_T * self.output_y + self.param_K/self.param_T * self.input_u)
+        self.output_y += (-1.0/self.param_T * self.output_y + self.param_K/self.param_T * self.input_u) * self.sample_time
 
         self.motor_output_msg.data = self.output_y
         self.motor_speed_pub.publish(self.motor_output_msg)
