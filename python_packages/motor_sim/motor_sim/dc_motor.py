@@ -22,6 +22,8 @@ class DCMotor(Node):
         self.motor_speed_pub = self.create_publisher(Float32, 'motor_speed_y', 10)
         self.timer = self.create_timer(self.sample_time, self.timer_cb)
 
+        self.get_logger().info('Dynamical System Node Started \U0001F680')  
+
     def timer_cb(self): 
         #DC Motor Simulation
         #DC Motor Equation 𝑦[𝑘+1] = 𝑦[𝑘] + ((−1/𝜏) 𝑦[𝑘] + (𝐾/𝜏) 𝑢[𝑘])
