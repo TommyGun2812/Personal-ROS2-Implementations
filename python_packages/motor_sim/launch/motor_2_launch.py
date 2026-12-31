@@ -9,7 +9,7 @@ def generate_launch_description():
                         output="screen", 
                         namespace="group1")
 
-    sp_node_1 = Node(name="motor_sys_1", 
+    sp_node_1 = Node(name="sp_gen_1", 
                      package="motor_sim", 
                      executable="set_point", 
                      emulate_tty=True, 
@@ -23,7 +23,7 @@ def generate_launch_description():
                         output="screen", 
                         namespace="group2")
 
-    sp_node_2 = Node(name="motor_sys_1", 
+    sp_node_2 = Node(name="sp_gen_2", 
                      package="motor_sim", 
                      executable="set_point", 
                      emulate_tty=True, 
