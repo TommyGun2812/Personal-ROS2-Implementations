@@ -1,4 +1,5 @@
 import os
+from ament_index_python.packages import get_package_share_directory
 
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription
@@ -15,7 +16,9 @@ def generate_launch_description():
     group_2_ns = "group_2"
     group_3_ns = "group_3"
 
-    launch_file_path = os.pardir.join(package, "launch", launch_file)
+    packge_directory = get_package_share_directory(package
+                                                   )
+    launch_file_path = os.path.join(packge_directory, "launch", launch_file)
 
     launch_source1 = PythonLaunchDescriptionSource(launch_file_path)
     launch_source2 = PythonLaunchDescriptionSource(launch_file_path)
