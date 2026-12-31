@@ -7,7 +7,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.actions import GroupAction
 from launch_ros.actions import PushRosNamespace
 
-def generate_launch_descrition():
+def generate_launch_description():
     package = "motor_sim"
     launch_file = "motor_launch.py"
 
