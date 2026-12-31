@@ -5,21 +5,9 @@
 
 #include "rclcpp/rclcpp.hpp"
 #include "std_msgs/msg/string.hpp"
+#include "minimal_publisher.hpp"
 
 using namespace std::chrono_literals; 
-
-class MinimalPublisher : public rclcpp::Node
-{
-    private: 
-        rclcpp::TimerBase::SharedPtr timer_; 
-        rclcpp::Publisher<std_msgs::msg::String>::SharedPtr publisher_;
-        size_t count_;
-
-        void timer_cb();
-
-    public: 
-        MinimalPublisher();
-};
 
 MinimalPublisher::MinimalPublisher() : Node("minimal_publisher"), count_(0)
 {

@@ -2,18 +2,9 @@
 
 #include "rclcpp/rclcpp.hpp"
 #include "std_msgs/msg/string.hpp"
+#include "minimal_subscriber.hpp"
+
 using std::placeholders::_1;
-
-class MinimalSubscriber : public rclcpp::Node
-{
-    private: 
-        rclcpp::Subscription<std_msgs::msg::String>::SharedPtr subscription_;
-
-        void listener_cb(const std_msgs::msg::String &msg) const;
-    public:
-        MinimalSubscriber();
-
-};
 
 MinimalSubscriber::MinimalSubscriber() : Node("minimal_subscriber")
 {
