@@ -31,3 +31,5 @@ def generate_launch_description():
                      namespace="group2")
 
     l_d = LaunchDescription([motor_node_1, sp_node_1, motor_node_2, sp_node_2])
+
+    return l_d
